@@ -1,0 +1,49 @@
+{
+  "name": "kniha-jazd/czech-slovak-vehicle-log",
+  "description": "Czech and Slovak vehicle logbook system with tax compliance - kniha-jazd (vehicle logbook)",
+  "version": "2.0.0",
+  "keywords": ["czech", "slovak", "vehicle-log", "tax-compliance", "kniha-jazd"],
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "php": "^8.2",
+    "ext-json": "*",
+    "ext-pdo": "*",
+    "ext-pdo_pgsql": "*",
+    "ext-gd": "*",
+    "ext-openssl": "*",
+    "ext-hash": "*",
+    "laravel/framework": "^11.0",
+    "livewire/livewire": "^3.4",
+    "livewire/volt": "^1.6",
+    "phpoffice/phpspreadsheet": "^2.2",
+    "dompdf/dompdf": "^3.0",
+    "maatwebsite/excel": "^3.1",
+    "spatie/laravel-activitylog": "^4.7"
+  },
+  "require-dev": {
+    "barryvdh/laravel-debugbar": "^3.9",
+    "phpunit/phpunit": "^10.5",
+    "phpstan/phpstan": "^1.11",
+    "laravel/pint": "^1.13",
+    "laravel/sail": "^1.29"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/",
+      "Database\\Fact\\": "database/factories/",
+      "Database\\Seed\\": "database/seeders/"
+    }
+  },
+  "scripts": {
+    "test": "php artisan test",
+    "analyse": "phpstan analyse app",
+    "style": "pint app tests",
+    "pre-commit": ["composer style", "composer analyse", "composer test"]
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "preferred-install": "dist",
+    "sort-packages": true
+  }
+}
